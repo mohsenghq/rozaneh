@@ -10,7 +10,7 @@
 </script>
 
 <div
-  class="flex w-full flex-col rounded-[20px] bg-surface p-2 shadow-sm"
+  class="flex w-full flex-col rounded-[20px] bg-surface p-3 shadow-sm"
   style:height={flow ? undefined : `${SHORTCUT_CARD_H}px`}
 >
   <Shortcuts {flow} />

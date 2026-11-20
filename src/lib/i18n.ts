@@ -210,6 +210,11 @@ const dict = {
     fa: "نمای کوچکی از اذان بعدی را کنار سایر موارد نشان می‌دهد",
     en: "Shows a small next-prayer indicator alongside other items",
   },
+  "settings.showAsrIshaLabel": { fa: "نمایش عصر و عشا", en: "Show Asr & Isha" },
+  "settings.showAsrIshaDesc": {
+    fa: "اذان عصر و عشا را هم در فهرست اوقات و اذان بعدی نشان می‌دهد",
+    en: "Also shows Asr and Isha in the prayer list and next-prayer indicator",
+  },
 
   "settings.backupLabel": { fa: "پشتیبان‌گیری و بازیابی", en: "Backup & restore" },
   "about.exportBtn": { fa: "خروجی گرفتن تنظیمات", en: "Export settings" },

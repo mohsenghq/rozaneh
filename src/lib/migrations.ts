@@ -92,6 +92,8 @@ export function migrateSettings(raw: Partial<Settings> | undefined): Settings {
       typeof source.autoShortcutsEnabled === "boolean"
         ? source.autoShortcutsEnabled
         : defaultSettings.autoShortcutsEnabled,
+    showAsrIsha:
+      typeof source.showAsrIsha === "boolean" ? source.showAsrIsha : defaultSettings.showAsrIsha,
     background: sanitizeBackground(source.background),
     occasions: {
       ...defaultSettings.occasions,

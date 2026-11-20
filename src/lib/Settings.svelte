@@ -506,6 +506,20 @@
               onchange={(v) => app.setShowPrayerTimes(v)}
             />
           </div>
+
+          {#if app.showPrayerTimes}
+            <div class="mt-3 ms-4 flex items-center justify-between rounded-2xl border border-border p-4">
+              <div>
+                <p class="text-sm font-medium text-text">{t("settings.showAsrIshaLabel")}</p>
+                <p class="text-xs text-muted">{t("settings.showAsrIshaDesc")}</p>
+              </div>
+              <Toggle
+                label={t("settings.showAsrIshaLabel")}
+                checked={app.showAsrIsha}
+                onchange={(v) => app.setShowAsrIsha(v)}
+              />
+            </div>
+          {/if}
         {/if}
       </div>
     </div>

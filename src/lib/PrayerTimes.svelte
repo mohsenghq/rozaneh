@@ -1,6 +1,6 @@
 <script lang="ts">
   import { app } from "./store.svelte";
-  import { prayerTimes } from "./prayer";
+  import { prayerTimes, type PrayerEntry } from "./prayer";
   import { localeNum, dayMonthYear } from "./calendar";
   import { calendarSelection } from "./calendarSelection.svelte";
   import { portal } from "./portal";
@@ -15,13 +15,22 @@
     return () => clearInterval(id);
   });
 
-  const data = $derived(prayerTimes(app.location.lat, app.location.lng, app.locale, now));
-  const next = $derived(data.entries.find((e) => e.key === data.next) ?? data.entries[0]);
+  const data = $derived(
+    prayerTimes(app.location.lat, app.location.lng, app.locale, now, app.showAsrIsha),
+  );
+  const next = $derived(data.next);
 
   const selectedDay = $derived(
-    prayerTimes(app.location.lat, app.location.lng, app.locale, calendarSelection.date),
+    prayerTimes(
+      app.location.lat,
+      app.location.lng,
+      app.locale,
+      calendarSelection.date,
+      app.showAsrIsha,
+    ),
   );
   const isToday = $derived(calendarSelection.date.toDateString() === now.toDateString());
+  const isNext = $derived((entry: PrayerEntry) => entry.time.getTime() === next.time.getTime());
 
   function fmt(d: Date): string {
     return localeNum(
@@ -70,10 +79,10 @@
         <div class="mt-2 space-y-1 border-t border-white/10 pt-2 text-xs">
           {#each selectedDay.entries as e (e.key)}
             <p class="flex items-center justify-between gap-6">
-              <span class={isToday && e.key === data.next ? "font-bold text-white" : "text-white/60"}>
+              <span class={isToday && isNext(e) ? "font-bold text-white" : "text-white/60"}>
                 {e.label}
               </span>
-              <span class="tabular-nums {isToday && e.key === data.next ? 'font-bold' : 'text-white/90'}">
+              <span class="tabular-nums {isToday && isNext(e) ? 'font-bold' : 'text-white/90'}">
                 {fmt(e.time)}
               </span>
             </p>

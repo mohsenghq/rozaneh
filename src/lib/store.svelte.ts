@@ -28,6 +28,7 @@ class AppStore {
   widgetAlign = $state<WidgetAlign>(defaultSettings.widgetAlign);
   locale = $state<Locale>(defaultSettings.locale);
   showPrayerTimes = $state(defaultSettings.showPrayerTimes);
+  showAsrIsha = $state(defaultSettings.showAsrIsha);
   layoutType = $state<LayoutType>(defaultSettings.layoutType);
   widgetLayout = $state<WidgetPos[]>(defaultSettings.widgetLayout.map((p) => ({ ...p })));
   autoShortcutsEnabled = $state(defaultSettings.autoShortcutsEnabled);
@@ -54,6 +55,7 @@ class AppStore {
     this.widgetAlign = migrated.widgetAlign;
     this.locale = migrated.locale;
     this.showPrayerTimes = migrated.showPrayerTimes;
+    this.showAsrIsha = migrated.showAsrIsha;
     this.layoutType = migrated.layoutType;
     this.autoShortcutsEnabled = migrated.autoShortcutsEnabled;
     this.widgetLayout = sanitizeLayout(migrated.widgetLayout);
@@ -97,6 +99,7 @@ class AppStore {
       widgetAlign: this.widgetAlign,
       locale: this.locale,
       showPrayerTimes: this.showPrayerTimes,
+      showAsrIsha: this.showAsrIsha,
       layoutType: this.layoutType,
       widgetLayout: $state.snapshot(this.widgetLayout),
       autoShortcutsEnabled: this.autoShortcutsEnabled,
@@ -156,6 +159,11 @@ class AppStore {
 
   setShowPrayerTimes(showPrayerTimes: boolean) {
     this.showPrayerTimes = showPrayerTimes;
+    this.save();
+  }
+
+  setShowAsrIsha(showAsrIsha: boolean) {
+    this.showAsrIsha = showAsrIsha;
     this.save();
   }
 

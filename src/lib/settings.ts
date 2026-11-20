@@ -68,6 +68,7 @@ export interface Settings {
   widgetAlign: WidgetAlign;
   locale: Locale;
   showPrayerTimes: boolean;
+  showAsrIsha: boolean;
   layoutType: LayoutType;
   widgetLayout: WidgetPos[];
   autoShortcutsEnabled: boolean;
@@ -93,6 +94,7 @@ export const defaultSettings: Settings = {
   widgetAlign: "top",
   locale: "fa",
   showPrayerTimes: false,
+  showAsrIsha: false,
   layoutType: "balanced",
   widgetLayout: [...defaultWidgetLayout],
   autoShortcutsEnabled: false,

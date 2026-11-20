@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { migrateConfig, migrateSettings, migrateWidgetLayout } from "./migrations";
-import { defaultSettings, defaultWidgetLayout } from "./settings";
+import { defaultSettings, defaultWidgetLayout, type Settings } from "./settings";
 
 describe("migrateSettings", () => {
   it("returns defaults for missing settings", () => {
@@ -40,6 +40,14 @@ describe("migrateSettings", () => {
     expect(settings.location.admin1).toBe("استان تهران");
     expect(settings.clockFace).toBe(defaultSettings.clockFace);
     expect(settings.occasions).toEqual(defaultSettings.occasions);
+  });
+
+  it("keeps the optional Asr/Isha prayer toggle off unless explicitly enabled", () => {
+    expect(migrateSettings(undefined).showAsrIsha).toBe(false);
+    expect(migrateSettings({ showAsrIsha: true }).showAsrIsha).toBe(true);
+    expect(
+      migrateSettings({ showAsrIsha: "yes" } as unknown as Partial<Settings>).showAsrIsha,
+    ).toBe(false);
   });
 
   it("drops unsafe background values and clamps effects", () => {

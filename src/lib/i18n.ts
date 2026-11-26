@@ -41,10 +41,6 @@ const dict = {
   "shortcuts.edit": { fa: "ویرایش", en: "Edit" },
   "shortcuts.remove": { fa: "حذف", en: "Remove" },
   "shortcuts.full": { fa: "جای بیشتری برای میانبر نیست", en: "No room for more shortcuts" },
-  "shortcuts.autoHint": {
-    fa: "از سایت‌های پرتکرار اضافه شده",
-    en: "Added from your most-visited sites",
-  },
   "shortcuts.listLabel": { fa: "میانبرها", en: "Shortcuts" },
 
   "shortcut.addTitle": { fa: "افزودن میانبر", en: "Add shortcut" },

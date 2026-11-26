@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { browser } from "wxt/browser";
   import { app } from "./store.svelte";
   import { shortcuts } from "./shortcuts.svelte.js";
   import ShortcutModal from "./ShortcutModal.svelte";
@@ -85,8 +86,13 @@
     return Math.min(max, Math.max(min, value));
   }
 
-  function open(url: string) {
-    window.location.href = normalizeUrl(url);
+  function open(url: string, newTab = false) {
+    const target = normalizeUrl(url);
+    if (newTab) {
+      void browser.tabs.create({ url: target });
+      return;
+    }
+    window.location.href = target;
   }
 
   function hostLabel(url: string): string {
@@ -178,7 +184,7 @@
         >
           <button
             type="button"
-            onclick={() => open(s.url)}
+            onclick={(e) => open(s.url, e.ctrlKey || e.metaKey)}
             aria-label={s.title}
             class="flex items-center justify-center rounded-2xl border border-border transition-colors hover:border-accent hover:text-accent
               {isDragged ? 'cursor-grabbing shadow-lg' : 'cursor-default'}"
@@ -231,14 +237,6 @@
               <path d="M4 20h4L18.5 9.5a2 2 0 0 0-2.83-2.83L5 17v3z" stroke-linejoin="round" />
             </svg>
           </button>
-
-          {#if s.source === "auto"}
-            <span
-              class="pointer-events-none absolute -bottom-0.5 -end-0.5 size-2 rounded-full bg-accent/70 ring-2 ring-surface"
-              title={t("shortcuts.autoHint")}
-              aria-hidden="true"
-            ></span>
-          {/if}
         </div>
         {/each}
       </div>

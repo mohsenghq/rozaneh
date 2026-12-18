@@ -14,6 +14,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 - Removed the new-tab search field; the top card is now a single-row shortcut bar with larger tiles and a shorter card.
+- Calendar days from the displayed month use a larger font than the leading/trailing days from adjacent months.
+- The shortcut card has more padding, so tiles and labels no longer sit close to its edges.
 - City search now returns real cities only (no neighbourhoods, localities or mountains), deduplicates Tehran and shows the province/country.
 - The city input autofocuses when opened from the weather card.
 - The classic clock face now uses standard 60-minute ticks, 12 numerals and proportional hands.

@@ -3,8 +3,8 @@ export const SHORTCUT_TILE = 54;
 export const SHORTCUT_LABEL_H = 16;
 export const SHORTCUT_ROW_PITCH = SHORTCUT_TILE + SHORTCUT_LABEL_H;
 export const SHORTCUT_ROW_GAP = 10;
-/** Card padding around the tile grid (matches the card's p-2). */
-export const SHORTCUT_CARD_PAD = 8;
+/** Card padding around the tile grid (matches the card's p-3). */
+export const SHORTCUT_CARD_PAD = 12;
 
 /** Desktop: one row of large tiles, never a second row. */
 export const SHORTCUT_COLS = 12;

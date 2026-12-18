@@ -172,7 +172,8 @@
                 onclick={() => calendarSelection.select(c.date)}
                 onmouseenter={() => hoverEnter(c.date.getTime())}
                 onmouseleave={hoverLeave}
-                class="relative flex items-center justify-center rounded-full text-sm transition duration-150 active:scale-90 sm:text-base
+                class="relative flex items-center justify-center rounded-full transition duration-150 active:scale-90
+                  {c.inMonth ? 'text-base sm:text-lg' : 'text-xs sm:text-sm'}
                   {c.today
                   ? 'bg-text font-bold text-surface'
                   : selectedKey === c.date.getTime()

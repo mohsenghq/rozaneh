@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   SHORTCUT_CAPACITY,
   SHORTCUT_CARD_H,
+  SHORTCUT_CARD_PAD,
   SHORTCUT_COLS,
   SHORTCUT_TILE,
   desktopLayout,
@@ -19,7 +20,7 @@ describe("shortcut layout", () => {
   it("shows a single row and a capacity of 12 on desktop", () => {
     expect(SHORTCUT_CAPACITY).toBe(12);
     expect(gridHeight(1)).toBe(70);
-    expect(SHORTCUT_CARD_H).toBe(gridHeight(1) + 16);
+    expect(SHORTCUT_CARD_H).toBe(gridHeight(1) + SHORTCUT_CARD_PAD * 2);
   });
 
   it("fits fewer columns on narrow widths without shrinking tiles", () => {
